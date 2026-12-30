@@ -1,14 +1,14 @@
 {
   "files": {
-    "main.css": "/EquipeStyleme/static/css/main.daa6df01.css",
-    "main.js": "/EquipeStyleme/static/js/main.b00c846b.js",
-    "static/media/Gemini_Generated_Image_jpeg": "/EquipeStyleme/static/media/Gemini_Generated_Image_f316a0428e9834ff.54a5c0e0344697003218.jpeg",
-    "index.html": "/EquipeStyleme/index.html",
-    "main.daa6df01.css.map": "/EquipeStyleme/static/css/main.daa6df01.css.map",
-    "main.b00c846b.js.map": "/EquipeStyleme/static/js/main.b00c846b.js.map"
+    "main.css": "./static/css/main.daa6df01.css",
+    "main.js": "./static/js/main.04c731d2.js",
+    "static/media/Gemini_Generated_Image_jpeg": "./static/media/Gemini_Generated_Image_f316a0428e9834ff.54a5c0e0344697003218.jpeg",
+    "index.html": "./index.html",
+    "main.daa6df01.css.map": "./static/css/main.daa6df01.css.map",
+    "main.04c731d2.js.map": "./static/js/main.04c731d2.js.map"
   },
   "entrypoints": [
     "static/css/main.daa6df01.css",
-    "static/js/main.b00c846b.js"
+    "static/js/main.04c731d2.js"
   ]
 }
