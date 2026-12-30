@@ -1,0 +1,13 @@
+.top-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.top-controls-floating {
+  position: fixed;
+  top: 16px;
+  inset-inline-end: 16px;
+  z-index: 900;
+}

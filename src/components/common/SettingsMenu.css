@@ -1,0 +1,238 @@
+.settings-menu-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  color: var(--noir);
+  background-color: var(--blanc);
+  border: 1px solid var(--bordeaux-10);
+  border-radius: 50%;
+  box-shadow: var(--ombre-douce);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.settings-menu-button:hover {
+  color: var(--bordeaux);
+  background-color: var(--beige);
+  border-color: var(--bordeaux-20);
+}
+
+.settings-menu-button:focus-visible {
+  outline: 3px solid var(--bordeaux-20);
+  outline-offset: 2px;
+}
+
+.settings-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.settings-section {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--bordeaux-10);
+}
+
+.settings-section:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.settings-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.settings-section-heading h3 {
+  font-size: 1.15rem;
+}
+
+.settings-section-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  color: var(--noir);
+  background-color: var(--bleu-clair);
+  border-radius: 50%;
+}
+
+.settings-field-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--gris);
+}
+
+.settings-select {
+  width: 100%;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.settings-hint {
+  margin-top: 6px;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--gris);
+}
+
+.settings-empty {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--noir);
+}
+
+.settings-account {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  background-color: var(--blanc-casse);
+  border: 1px solid var(--bordeaux-10);
+  border-radius: var(--rayon);
+}
+
+.settings-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  font-family: var(--font-titre);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--blanc);
+  background-color: var(--bordeaux);
+  border-radius: 50%;
+}
+
+.settings-account-info {
+  min-width: 0;
+}
+
+.settings-account-name {
+  overflow-wrap: anywhere;
+  font-family: var(--font-titre);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--bordeaux);
+}
+
+.settings-account-email {
+  overflow-wrap: anywhere;
+  font-size: 0.82rem;
+  color: var(--gris);
+}
+
+.settings-badge {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 9px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--bordeaux);
+  background-color: var(--bleu-clair);
+  border-radius: 999px;
+  text-transform: none;
+}
+
+.settings-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 14px;
+}
+
+.settings-account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.settings-account-actions .settings-action {
+  flex: 1 1 160px;
+  margin-top: 0;
+}
+
+.settings-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 12px;
+}
+
+.settings-facts > div {
+  padding: 11px 14px;
+  background-color: var(--blanc-casse);
+  border: 1px solid var(--bordeaux-10);
+  border-radius: var(--rayon);
+}
+
+.settings-facts dt {
+  margin-bottom: 2px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+
+.settings-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--noir);
+}
+
+.settings-about-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 14px;
+  padding: 10px 14px;
+  font-family: var(--font-texte);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--bordeaux);
+  text-align: start;
+  background-color: transparent;
+  border: 1px solid var(--bordeaux-20);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.settings-about-link:hover {
+  background-color: var(--bordeaux-10);
+  border-color: var(--bordeaux-60);
+}
+
+.settings-about-link .icon:last-child {
+  margin-inline-start: auto;
+}
+
+[dir="rtl"] .settings-facts dt {
+  letter-spacing: 0;
+}
+
+@media (max-width: 480px) {
+  .settings-facts {
+    grid-template-columns: 1fr;
+  }
+}

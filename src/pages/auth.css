@@ -1,0 +1,709 @@
+/* ==========================================================================
+   auth.css — Login, Register & Forgot Password (StyleMe)
+   - Encaje exacto al viewport sin barra lateral/scroll en escritorio
+   - Misma foto de fondo compartida
+   - Transicion direccional fluida entre Login <-> Register / Forgot Password
+   ========================================================================== */
+
+:root {
+  --auth-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --auth-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --auth-ring: color-mix(in srgb, var(--bordeaux) 22%, transparent);
+  --auth-visual-image: none;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+/* ==========================================================================
+   View Transitions API
+   ========================================================================== */
+
+@view-transition {
+  navigation: auto;
+}
+
+@keyframes authVtOutLeft {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(-44px, 0, 0) scale(0.96);
+    filter: blur(3px);
+  }
+}
+
+@keyframes authVtInRight {
+  from {
+    opacity: 0;
+    transform: translate3d(44px, 0, 0) scale(0.96);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes authVtOutRight {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(44px, 0, 0) scale(0.96);
+    filter: blur(3px);
+  }
+}
+
+@keyframes authVtInLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-44px, 0, 0) scale(0.96);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes authVtVisualPulse {
+  0% {
+    opacity: 0.92;
+    transform: scale(1.015);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Transicion hacia adelante (Login -> Register / Forgot Password) */
+::view-transition-old(auth-card),
+::view-transition-old(auth-card-forgot) {
+  animation: authVtOutLeft 0.34s var(--auth-ease-out) both;
+}
+
+::view-transition-new(auth-card),
+::view-transition-new(auth-card-forgot) {
+  animation: authVtInRight 0.42s var(--auth-ease-out) both;
+}
+
+/* Transicion inversa (volver a Login) */
+html.auth-vt-back ::view-transition-old(auth-card),
+html.auth-vt-back ::view-transition-old(auth-card-forgot) {
+  animation: authVtOutRight 0.34s var(--auth-ease-out) both;
+}
+
+html.auth-vt-back ::view-transition-new(auth-card),
+html.auth-vt-back ::view-transition-new(auth-card-forgot) {
+  animation: authVtInLeft 0.42s var(--auth-ease-out) both;
+}
+
+/* Panel visual y switcher flotante estables entre rutas */
+::view-transition-old(auth-visual),
+::view-transition-new(auth-visual),
+::view-transition-old(auth-visual-forgot),
+::view-transition-new(auth-visual-forgot) {
+  animation: authVtVisualPulse 0.42s var(--auth-ease-out) both;
+}
+
+::view-transition-old(auth-lang-switcher),
+::view-transition-new(auth-lang-switcher) {
+  animation: none;
+}
+
+/* ==========================================================================
+   Keyframes de entrada y micro-interacciones
+   ========================================================================== */
+
+@keyframes authPageIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes authKenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.07) translate3d(-1%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.03) translate3d(0.8%, 0.6%, 0);
+  }
+}
+
+@keyframes authAuraSpin {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.08);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+@keyframes authVisualRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+@keyframes authCardEnterFromRight {
+  from {
+    opacity: 0;
+    transform: translate3d(32px, 0, 0) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes authCardEnterFromLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-32px, 0, 0) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes authFieldStagger {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes authAlertIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes authShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(3px); }
+}
+
+/* ==========================================================================
+   Layout principal
+   ========================================================================== */
+
+.login-page {
+  display: flex;
+  height: 100dvh;
+  min-height: 100dvh;
+  max-height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--blanc-casse);
+  animation: authPageIn 0.35s var(--auth-ease-out) both;
+}
+
+.login-page .language-switcher-floating {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  left: auto;
+  bottom: auto;
+  width: fit-content;
+  height: fit-content;
+  max-height: 44px;
+  z-index: 1100;
+  view-transition-name: auth-lang-switcher;
+}
+
+/* Panel visual izquierdo (compartido) */
+.login-visual {
+  display: flex;
+  flex: 1 1 50%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 40px;
+  text-align: center;
+  height: 100%;
+  background-color: var(--bordeaux);
+  background-image: var(--auth-visual-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  view-transition-name: auth-visual;
+}
+
+.login-visual::before {
+  content: "";
+  position: absolute;
+  inset: -6%;
+  z-index: -2;
+  background-image: var(--auth-visual-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  animation: authKenBurns 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.login-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.52)),
+    conic-gradient(
+      from 0deg at 50% 50%,
+      transparent 0deg,
+      color-mix(in srgb, var(--bleu-clair) 22%, transparent) 90deg,
+      transparent 210deg,
+      rgba(255, 255, 255, 0.12) 300deg,
+      transparent 360deg
+    );
+  animation: authAuraSpin 30s linear infinite;
+  pointer-events: none;
+}
+
+.auth-page--forgot .login-visual {
+  view-transition-name: auth-visual-forgot;
+}
+
+.login-visual-title {
+  font-size: clamp(2.6rem, 4.2vw, 3.6rem);
+  font-weight: 600;
+  letter-spacing: 1px;
+  line-height: 1.05;
+  color: var(--blanc);
+  text-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  animation: authVisualRise 0.65s var(--auth-ease-out) 0.08s both;
+}
+
+.login-visual-text {
+  max-width: 390px;
+  font-size: clamp(0.92rem, 1.15vw, 1.02rem);
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--bleu-clair);
+  animation: authVisualRise 0.75s var(--auth-ease-out) 0.18s both;
+}
+
+/* Lado del formulario */
+.login-form-side {
+  display: flex;
+  flex: 1 1 50%;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 28px;
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: none;
+  position: relative;
+}
+
+.login-form-side::-webkit-scrollbar {
+  display: none;
+}
+
+/* ==========================================================================
+   Tarjetas (Login, Register, Forgot Password)
+   ========================================================================== */
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 32px 34px;
+  background-color: color-mix(in srgb, var(--blanc) 96%, transparent);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--bordeaux-10);
+  border-radius: var(--rayon-grand);
+  box-shadow: var(--ombre-forte);
+  position: relative;
+  overflow: hidden;
+  view-transition-name: auth-card;
+  animation: authCardEnterFromRight 0.52s var(--auth-ease-out) 0.06s both;
+  transition:
+    transform 0.35s var(--auth-ease-out),
+    box-shadow 0.35s var(--auth-ease-out),
+    border-color 0.25s ease;
+}
+
+.auth-page--login .login-card {
+  animation-name: authCardEnterFromLeft;
+}
+
+.auth-page--forgot .login-card {
+  view-transition-name: auth-card-forgot;
+}
+
+.login-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 80%
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  transition: transform 0.8s var(--auth-ease-out);
+}
+
+.login-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--bordeaux-20);
+}
+
+.login-card:hover::before {
+  transform: translateX(140%) skewX(-18deg);
+}
+
+.login-card > * {
+  animation: authFieldStagger 0.45s var(--auth-ease-out) both;
+}
+.login-card > *:nth-child(1) { animation-delay: 0.10s; }
+.login-card > *:nth-child(2) { animation-delay: 0.14s; }
+.login-card > *:nth-child(3) { animation-delay: 0.18s; }
+.login-card > *:nth-child(4) { animation-delay: 0.22s; }
+.login-card > *:nth-child(5) { animation-delay: 0.26s; }
+.login-card > *:nth-child(6) { animation-delay: 0.30s; }
+
+.login-title {
+  margin-bottom: 4px;
+  font-size: clamp(1.45rem, 2vw, 1.8rem);
+  letter-spacing: -0.02em;
+}
+
+.login-subtitle {
+  margin-bottom: 18px;
+  font-size: 0.88rem;
+  color: var(--gris);
+}
+
+.auth-alert {
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  border-radius: var(--rayon);
+  animation: authAlertIn 0.32s var(--auth-ease-spring) both;
+}
+
+.auth-alert-error {
+  color: var(--bordeaux);
+  background-color: var(--bordeaux-10);
+  border: 1px solid var(--bordeaux-20);
+  animation:
+    authAlertIn 0.28s var(--auth-ease-out) both,
+    authShake 0.42s var(--auth-ease-out) 0.06s both;
+}
+
+.auth-alert-success {
+  color: var(--noir);
+  background-color: var(--bleu-clair);
+  border: 1px solid var(--bordeaux-10);
+}
+
+/* Campo de contraseña */
+.password-field {
+  position: relative;
+}
+
+.password-field input {
+  padding-right: 92px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.password-field:focus-within input {
+  border-color: var(--bordeaux);
+  box-shadow: 0 0 0 4px var(--auth-ring);
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  padding: 4px 8px;
+  font-family: var(--font-texte);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--bordeaux);
+  background-color: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition:
+    background-color 0.2s ease,
+    transform 0.22s var(--auth-ease-spring);
+}
+
+.password-toggle:hover {
+  background-color: var(--bordeaux-10);
+  transform: translateY(-50%) scale(1.04);
+}
+
+.password-toggle:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+/* Opciones y footer */
+.login-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+  font-size: 0.85rem;
+}
+
+.remember-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--gris);
+  cursor: pointer;
+}
+
+.login-footer {
+  margin-top: 16px;
+  font-size: 0.86rem;
+  text-align: center;
+  color: var(--gris);
+}
+
+.login-footer a {
+  position: relative;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.login-footer a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.28s var(--auth-ease-out);
+}
+
+.login-footer a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Register card */
+.register-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 460px;
+  padding: 24px 30px;
+  margin: 0;
+}
+
+.register-card .login-subtitle {
+  margin-bottom: 4px;
+}
+
+.register-card .form-group {
+  margin-bottom: 0;
+}
+
+.register-card .form-group input {
+  padding-top: 9px;
+  padding-bottom: 9px;
+}
+
+.register-card .btn-block {
+  margin-top: 6px;
+  transition:
+    transform 0.25s var(--auth-ease-spring),
+    box-shadow 0.25s var(--auth-ease-out);
+}
+
+.register-card .btn-block:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -10px var(--bordeaux);
+}
+
+.register-card .login-footer {
+  margin-top: 4px;
+}
+
+/* Forgot Password card (unificada) */
+.forgot-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 450px;
+  padding: 34px 36px;
+}
+
+.forgot-card .login-title {
+  margin-bottom: 2px;
+}
+
+.forgot-card .login-subtitle {
+  margin-bottom: 4px;
+  line-height: 1.6;
+}
+
+.forgot-card .form-group {
+  margin-bottom: 0;
+}
+
+.forgot-card .btn-block {
+  margin-top: 6px;
+}
+
+.forgot-card .login-footer {
+  margin-top: 6px;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (min-width: 901px) {
+  .forgot-card {
+    margin: 16px 0;
+  }
+}
+
+@media (max-height: 760px) and (min-width: 901px) {
+  .register-card {
+    gap: 8px;
+    padding: 18px 26px;
+  }
+
+  .register-card .login-subtitle {
+    margin-bottom: 2px;
+  }
+}
+
+@media (max-width: 900px) {
+  .login-page {
+    flex-direction: column;
+    height: auto;
+    min-height: 100dvh;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .login-page .language-switcher-floating {
+    top: 12px;
+    right: 12px;
+  }
+
+  .login-visual {
+    flex: none;
+    height: auto;
+    min-height: 210px;
+    gap: 8px;
+    padding: 26px 20px;
+  }
+
+  .login-visual-title {
+    font-size: 2.2rem;
+  }
+
+  .login-visual-text {
+    font-size: 0.88rem;
+  }
+
+  .login-form-side {
+    flex: 1;
+    height: auto;
+    align-items: flex-start;
+    padding: 18px 16px 28px;
+    overflow: visible;
+  }
+
+  .forgot-card {
+    max-width: 520px;
+    padding: 30px 26px;
+  }
+}
+
+@media (max-width: 600px) {
+  .forgot-card {
+    padding: 24px 20px;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-card,
+  .register-card,
+  .forgot-card {
+    padding: 22px 18px;
+  }
+
+  .login-title {
+    font-size: 1.45rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    view-transition-name: none !important;
+  }
+}

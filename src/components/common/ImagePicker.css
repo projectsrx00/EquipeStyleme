@@ -1,0 +1,115 @@
+.image-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.image-picker-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--noir);
+}
+
+.image-picker-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background-color: var(--beige);
+  border-radius: 999px;
+}
+
+.image-picker-tab {
+  flex: 1;
+  padding: 8px 12px;
+  font-family: var(--font-texte);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--gris);
+  background-color: transparent;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.image-picker-tab:hover {
+  color: var(--bordeaux);
+}
+
+.image-picker-tab-active,
+.image-picker-tab-active:hover {
+  color: var(--blanc);
+  background-color: var(--bordeaux);
+}
+
+.image-picker-photo-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.image-picker-file {
+  flex: 1 1 180px;
+  min-width: 0;
+  padding: 8px 10px;
+  font-size: 0.85rem;
+  color: var(--gris);
+  cursor: pointer;
+}
+
+.image-picker-file:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.image-picker-file::file-selector-button {
+  margin-inline-end: 12px;
+  padding: 6px 16px;
+  font-family: var(--font-texte);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--bordeaux);
+  background-color: var(--bleu-clair);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.image-picker-file::file-selector-button:hover {
+  background-color: var(--beige);
+}
+
+.image-picker-camera-button {
+  flex-shrink: 0;
+}
+
+.image-picker-processing {
+  font-size: 0.8rem;
+}
+
+.image-picker-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 2px;
+  padding: 14px;
+  background-color: var(--beige);
+  border: 1px dashed var(--bordeaux-20);
+  border-radius: var(--rayon);
+}
+
+.image-picker-preview img {
+  width: auto;
+  max-width: 100%;
+  max-height: 200px;
+  object-fit: contain;
+  border-radius: var(--rayon);
+}
+
+.image-picker .input-error {
+  border-color: var(--bordeaux);
+  background-color: var(--bordeaux-10);
+}

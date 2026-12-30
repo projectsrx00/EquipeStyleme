@@ -1,0 +1,62 @@
+.language-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  padding: 4px 8px 4px 10px;
+  color: var(--noir);
+  background-color: var(--blanc);
+  border: 1px solid var(--bordeaux-10);
+  border-radius: 999px;
+  box-shadow: var(--ombre-douce);
+}
+
+.language-switcher-icon {
+  color: var(--gris);
+}
+
+.language-switcher-select {
+  width: auto;
+  max-width: 108px;
+  padding: 2px 2px 2px 0;
+  font-family: var(--font-texte);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--noir);
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  outline: none;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.language-switcher-select:focus-visible {
+  border-radius: 4px;
+  box-shadow: 0 0 0 2px var(--bordeaux-20);
+}
+
+.language-switcher:focus-within {
+  border-color: var(--bordeaux-60);
+}
+
+html[dir="rtl"] .language-switcher {
+  padding: 4px 10px 4px 8px;
+}
+
+html[dir="rtl"] .language-switcher-select {
+  padding: 2px 0 2px 2px;
+}
+
+@media (max-width: 600px) {
+  .language-switcher {
+    gap: 3px;
+    padding: 4px 6px 4px 7px;
+  }
+
+  .language-switcher-select {
+    max-width: 82px;
+    font-size: 0.72rem;
+  }
+}

@@ -1,0 +1,131 @@
+.camera-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: rgba(25, 19, 21, 0.72);
+  animation: modal-fade-in 0.2s ease;
+}
+
+.camera-dialog {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 760px;
+  max-height: 92vh;
+  overflow: hidden;
+  background-color: var(--blanc);
+  border-radius: var(--rayon-grand);
+  box-shadow: var(--ombre-forte);
+  animation: modal-slide-up 0.25s ease;
+}
+
+.camera-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--bordeaux-10);
+}
+
+.camera-title {
+  font-size: 1.4rem;
+}
+
+.camera-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 24px 0;
+  overflow-y: auto;
+}
+
+.camera-viewport {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  max-height: 58vh;
+  overflow: hidden;
+  background-color: #171315;
+  border-radius: var(--rayon);
+}
+
+.camera-video,
+.camera-captured {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.camera-video-mirrored {
+  transform: scaleX(-1);
+}
+
+.camera-message {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  text-align: center;
+  color: var(--blanc);
+  background-color: rgba(23, 19, 21, 0.8);
+}
+
+.camera-message-error {
+  color: var(--blanc);
+}
+
+.camera-message .btn {
+  color: var(--bordeaux);
+  background-color: var(--blanc);
+  border-color: var(--blanc);
+}
+
+.camera-hint {
+  font-size: 0.82rem;
+  text-align: center;
+  color: var(--gris);
+}
+
+.camera-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 24px 20px;
+}
+
+@media (max-width: 600px) {
+  .camera-overlay {
+    padding: 12px;
+  }
+
+  .camera-header {
+    padding: 14px 16px;
+  }
+
+  .camera-body {
+    padding: 14px 16px 0;
+  }
+
+  .camera-actions {
+    flex-direction: column-reverse;
+    padding: 14px 16px 16px;
+  }
+
+  .camera-actions .btn {
+    width: 100%;
+  }
+}
