@@ -1,4 +1,4 @@
-# FIFA Manager – TP 9 (React 18 + Redux)
+﻿# FIFA Manager – TP 9 (React 18 + Redux)
 
 Application web de gestion des compétitions de football d'une fédération : championnats, clubs, joueurs et matchs.
 
