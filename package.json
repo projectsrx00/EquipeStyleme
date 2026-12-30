@@ -2,7 +2,7 @@
   "name": "styleme",
   "version": "1.0.0",
   "private": true,
-  "homepage": ".",
+  "homepage": "/",
   "dependencies": {
     "@reduxjs/toolkit": "^2.16.0",
     "react": "^18.3.1",
