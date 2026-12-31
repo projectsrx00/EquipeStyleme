@@ -1,14 +1,14 @@
 {
   "files": {
     "main.css": "/static/css/main.daa6df01.css",
-    "main.js": "/static/js/main.7f3404e7.js",
+    "main.js": "/static/js/main.176303c6.js",
     "static/media/Gemini_Generated_Image_jpeg": "/static/media/Gemini_Generated_Image_f316a0428e9834ff.54a5c0e0344697003218.jpeg",
     "index.html": "/index.html",
     "main.daa6df01.css.map": "/static/css/main.daa6df01.css.map",
-    "main.7f3404e7.js.map": "/static/js/main.7f3404e7.js.map"
+    "main.176303c6.js.map": "/static/js/main.176303c6.js.map"
   },
   "entrypoints": [
     "static/css/main.daa6df01.css",
-    "static/js/main.7f3404e7.js"
+    "static/js/main.176303c6.js"
   ]
 }
